@@ -80,6 +80,12 @@ export default function Navbar() {
 
   const handleNavClick = (e, href) => {
     e.preventDefault();
+    if (href === '#projects') {
+      window.dispatchEvent(new CustomEvent('projects:enter'));
+    }
+    if (href.startsWith('#') && href.length > 1) {
+      window.dispatchEvent(new CustomEvent('section:enter', { detail: { id: href.slice(1) } }));
+    }
     const target = document.querySelector(href);
     if (target) {
       const navbarHeight = document.getElementById('navbar')?.offsetHeight || 70;
@@ -123,7 +129,7 @@ export default function Navbar() {
 
           <div className="navbar-controls d-flex align-items-center gap-2 gap-sm-3">
             <a href={resume} download className="navbar-resume-btn d-none d-lg-inline-flex">
-              <FiDownload /> Resume
+              <FiDownload aria-hidden="true" /> Resume
             </a>
             <button
               id="theme-toggle"
@@ -132,7 +138,7 @@ export default function Navbar() {
               aria-label="Toggle Theme"
               title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
             >
-              <div className={`theme-toggle-inner ${theme}`}>
+              <div className={`theme-toggle-inner ${theme}`} aria-hidden="true">
                 {theme === 'dark' ? <FiSun className="icon-sun" /> : <FiMoon className="icon-moon" />}
               </div>
             </button>
@@ -173,6 +179,14 @@ export default function Navbar() {
                 {link.label}
               </a>
             ))}
+            <a
+              href={resume}
+              download="Rathivarman_P_Resume.pdf"
+              className="mobile-resume-btn"
+              onClick={() => setMenuOpen(false)}
+            >
+              <FiDownload aria-hidden="true" /> Download Resume
+            </a>
           </div>
         </div>
       </div>

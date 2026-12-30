@@ -14,16 +14,16 @@
 }
 
 /* The animated vertical line */
-.exp-timeline::before {
-  content: '';
+.exp-timeline-line {
   position: absolute;
   left: 11px;
   top: 12px;
   bottom: 12px;
   width: 2px;
   background: var(--gradient-primary);
-  opacity: 0.4;
+  opacity: 0.55;
   border-radius: 2px;
+  transform-origin: top center;
 }
 
 /* ===========================
@@ -178,7 +178,7 @@
     top: 16px;
   }
 
-  .exp-timeline::before {
+  .exp-timeline-line {
     left: 9px;
   }
 

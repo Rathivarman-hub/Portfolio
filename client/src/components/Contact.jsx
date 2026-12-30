@@ -5,6 +5,7 @@ import {
   FaMapMarkerAlt,
 } from 'react-icons/fa';
 import { FiSend, FiCheckCircle, FiAlertCircle } from 'react-icons/fi';
+import api from '../utils/api';
 import Reveal, { staggerDelay } from './Reveal';
 import './Contact.css';
 
@@ -66,23 +67,12 @@ export default function Contact() {
     setStatus(null);
 
     try {
-      const response = await fetch(
-        `${import.meta.env.VITE_API_URL}/contact`,
-        {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(form),
-        }
-      );
-
-      const data = await response.json();
-
-      if (response.ok) {
+      const response = await api.post('/contact', form);
+      if (response.data?.success) {
         setStatus('success');
         setForm({ name: '', email: '', message: '' });
       } else {
         setStatus('error');
-        console.error('API Error:', data.message);
       }
     } catch (error) {
       console.error('Error sending message:', error);
@@ -96,7 +86,7 @@ export default function Contact() {
     <section id="contact" className="section-padding contact-section">
       <div className="container content-width">
         <Reveal>
-          <header className="section-header section-header--corner">
+          <header className="section-header">
             <p className="section-label">Let&apos;s Talk</p>
             <h2 className="section-title">Get In Touch</h2>
             <p className="section-subtitle">
@@ -108,7 +98,7 @@ export default function Contact() {
         <div className="row g-4 align-items-start">
           <div className="col-lg-5">
             <Reveal delay={0.06}>
-              <h4 className="contact-heading mb-3">Let&apos;s connect</h4>
+              <h3 className="contact-heading mb-3">Let&apos;s connect</h3>
               <p className="contact-intro">
                 Reach out for product engineering roles, internships, or collaboration
                 on MERN stack projects. Feel free to contact me directly via email or phone.
@@ -120,6 +110,7 @@ export default function Contact() {
                     <div className="contact-info-item glass-card interactive-card p-3">
                       <div
                         className="contact-icon"
+                        aria-hidden="true"
                         style={{
                           color: info.color,
                           background: `${info.color}18`,
@@ -152,16 +143,23 @@ export default function Contact() {
           <div className="col-lg-7">
             <Reveal delay={0.12}>
               <div className="contact-form-card glass-card interactive-card p-3 p-md-4">
-                <h5 className="contact-form-title mb-3">Send a Message</h5>
+                <h3 className="contact-form-title mb-3">Send a Message</h3>
 
                 {status === 'success' && (
-                  <div className="alert-custom alert-success-custom mb-3">
-                    <FiCheckCircle /> Message sent successfully! I&apos;ll be in touch soon.
+                  <div className="alert-custom alert-success-custom mb-3" role="status">
+                    <FiCheckCircle aria-hidden="true" /> Message sent successfully! I&apos;ll be in touch soon.
                   </div>
                 )}
                 {status === 'error' && (
-                  <div className="alert-custom alert-error-custom mb-3">
-                    <FiAlertCircle /> Something went wrong. Please try again or email me directly.
+                  <div className="alert-custom alert-error-custom mb-3" role="alert">
+                    <FiAlertCircle aria-hidden="true" />{' '}
+                    <span>
+                      Something went wrong. Please try again or{' '}
+                      <a href="mailto:rathivarma2005@gmail.com" style={{ color: 'inherit', textDecoration: 'underline' }}>
+                        email me directly
+                      </a>
+                      .
+                    </span>
                   </div>
                 )}
 
@@ -172,12 +170,20 @@ export default function Contact() {
                       type="text"
                       id="name"
                       name="name"
+                      autoComplete="name"
+                      maxLength={100}
                       className={`form-input-custom ${errors.name ? 'is-invalid' : ''}`}
                       placeholder="John Doe"
                       value={form.name}
                       onChange={handleChange}
+                      aria-invalid={Boolean(errors.name)}
+                      aria-describedby={errors.name ? 'name-error' : undefined}
                     />
-                    {errors.name && <div className="field-error">{errors.name}</div>}
+                    {errors.name && (
+                      <div id="name-error" className="field-error" role="alert">
+                        {errors.name}
+                      </div>
+                    )}
                   </div>
 
                   <div className="mb-3">
@@ -186,12 +192,20 @@ export default function Contact() {
                       type="email"
                       id="email"
                       name="email"
+                      autoComplete="email"
+                      maxLength={254}
                       className={`form-input-custom ${errors.email ? 'is-invalid' : ''}`}
                       placeholder="john@example.com"
                       value={form.email}
                       onChange={handleChange}
+                      aria-invalid={Boolean(errors.email)}
+                      aria-describedby={errors.email ? 'email-error' : undefined}
                     />
-                    {errors.email && <div className="field-error">{errors.email}</div>}
+                    {errors.email && (
+                      <div id="email-error" className="field-error" role="alert">
+                        {errors.email}
+                      </div>
+                    )}
                   </div>
 
                   <div className="mb-3">
@@ -200,12 +214,19 @@ export default function Contact() {
                       id="message"
                       name="message"
                       rows={3}
+                      maxLength={2000}
                       className={`form-input-custom ${errors.message ? 'is-invalid' : ''}`}
                       placeholder="Tell me about your project..."
                       value={form.message}
                       onChange={handleChange}
+                      aria-invalid={Boolean(errors.message)}
+                      aria-describedby={errors.message ? 'message-error' : undefined}
                     />
-                    {errors.message && <div className="field-error">{errors.message}</div>}
+                    {errors.message && (
+                      <div id="message-error" className="field-error" role="alert">
+                        {errors.message}
+                      </div>
+                    )}
                   </div>
 
                   <button
@@ -216,12 +237,12 @@ export default function Contact() {
                   >
                     {loading ? (
                       <span className="d-flex align-items-center gap-2 justify-content-center">
-                        <span className="spinner-border spinner-border-sm" role="status" />
+                        <span className="spinner-border spinner-border-sm" role="status" aria-hidden="true" />
                         Sending...
                       </span>
                     ) : (
                       <span className="d-flex align-items-center gap-2 justify-content-center">
-                        <FiSend /> Send Message
+                        <FiSend aria-hidden="true" /> Send Message
                       </span>
                     )}
                   </button>

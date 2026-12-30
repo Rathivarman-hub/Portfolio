@@ -24,21 +24,25 @@
 
   /* Text */
   --text-primary:      #F1F5F9;
-  --text-secondary:    #94A3B8;
+  --text-secondary:    #CBD5E1;
   --text-accent:       #60A5FA;
   --text-accent2:      #93C5FD;
-  --text-muted:        #64748B;
+  --text-muted:        #94A3B8;
 
-  /* Borders */
+  /* Borders & Inputs */
   --border-color:      #334155;
-  --border-accent:     rgba(59, 130, 246, 0.45);
+  --border-accent:     rgba(96, 165, 250, 0.5);
+  --input-border:      #64748B;
 
-  /* Accent */
-  --accent-1:          #3B82F6;
-  --accent-2:          #60A5FA;
+  /* Accent & Buttons */
+  --accent-1:          #60A5FA;
+  --accent-2:          #93C5FD;
   --accent-3:          #93C5FD;
   --accent-4:          #34D399;
-  --success:           #22C55E;
+  --success:           #4ADE80;
+  --danger:            #FCA5A5;
+  --btn-solid-bg:      #2563EB;
+  --btn-solid-hover:   #1D4ED8;
 
   /* Gradients — kept subtle, blue-only */
   --gradient-primary:  linear-gradient(135deg, #2563EB 0%, #3B82F6 60%, #60A5FA 100%);
@@ -71,28 +75,32 @@
   /* Backgrounds */
   --bg-primary:        #FFFFFF;
   --bg-secondary:      #F8FAFC;
-  --bg-card:           #FFFFFF;
+  --bg-card:           #F8FAFC;
   --bg-card-hover:     #F1F5F9;
   --bg-glass:          rgba(255, 255, 255, 0.94);
   --bg-navbar:         #FFFFFF;
 
   /* Text */
   --text-primary:      #0F172A;
-  --text-secondary:    #475569;
-  --text-accent:       #2563EB;
+  --text-secondary:    #334155;
+  --text-accent:       #1D4ED8;
   --text-accent2:      #1D4ED8;
-  --text-muted:        #94A3B8;
+  --text-muted:        #64748B;
 
-  /* Borders */
+  /* Borders & Inputs */
   --border-color:      #E2E8F0;
-  --border-accent:     rgba(37, 99, 235, 0.3);
+  --border-accent:     rgba(29, 78, 216, 0.35);
+  --input-border:      #64748B;
 
-  /* Accent */
-  --accent-1:          #2563EB;
-  --accent-2:          #1D4ED8;
+  /* Accent & Buttons */
+  --accent-1:          #1D4ED8;
+  --accent-2:          #2563EB;
   --accent-3:          #3B82F6;
   --accent-4:          #059669;
-  --success:           #16A34A;
+  --success:           #15803D;
+  --danger:            #B91C1C;
+  --btn-solid-bg:      #2563EB;
+  --btn-solid-hover:   #1D4ED8;
 
   /* Gradients */
   --gradient-primary:  linear-gradient(135deg, #2563EB 0%, #3B82F6 100%);

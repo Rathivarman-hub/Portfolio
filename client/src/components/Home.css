@@ -1,7 +1,8 @@
 .home-section {
   position: relative;
   background: var(--gradient-hero);
-  min-height: calc(100vh - var(--navbar-height-desktop, 72px));
+  min-height: auto;
+  padding: 3.5rem 0 3rem;
   display: flex;
   align-items: center;
   overflow: hidden;
@@ -10,17 +11,17 @@
 @media (max-width: 991px) {
   .home-section {
     min-height: auto;
-    padding-top: 2rem;
-    padding-bottom: 2rem;
+    padding-top: 1.5rem;
+    padding-bottom: 1.75rem;
   }
 }
 
 .hero-grid {
   display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  gap: 3rem;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 2.5rem;
   align-items: center;
-  min-height: calc(100vh - var(--navbar-height-desktop, 72px) - 6rem);
+  min-height: auto;
 }
 
 /* Background blobs / soft glows */
@@ -54,7 +55,7 @@
 }
 
 .hero-content {
-  padding: 2rem 0;
+  padding: 1rem 0;
 }
 
 /* ===========================
@@ -262,13 +263,33 @@
    PROFILE IMAGE
    =========================== */
 .hero-visual {
+  position: relative;
   display: flex;
   justify-content: center;
   align-items: center;
 }
 
+.hero-3d-layer,
+.hero-3d-fallback {
+  position: absolute;
+  inset: -48px;
+  z-index: 0;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-3d-fallback-svg {
+  width: 100%;
+  height: 100%;
+  max-width: 380px;
+  max-height: 380px;
+}
+
 .profile-wrapper {
   position: relative;
+  z-index: 2;
   width: 300px;
   height: 300px;
   border-radius: 20px;
@@ -347,7 +368,7 @@
   .hero-grid {
     grid-template-columns: 1fr;
     min-height: auto;
-    gap: 2rem;
+    gap: 1.25rem;
   }
 
   .hero-visual {
@@ -355,8 +376,8 @@
   }
 
   .profile-wrapper {
-    width: 220px;
-    height: 220px;
+    width: 156px;
+    height: 156px;
   }
 
   .hero-content {
@@ -364,19 +385,51 @@
     padding: 0;
   }
 
+  .badge-pill {
+    margin-bottom: 0.75rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-role {
+    margin-bottom: 0.75rem;
+  }
+
   .hero-description {
     margin-left: auto;
     margin-right: auto;
+    margin-bottom: 1.1rem;
+    font-size: 0.9375rem;
+    line-height: 1.6;
   }
 
-  .hero-btns,
+  .hero-btns {
+    justify-content: center;
+    margin-bottom: 1rem;
+  }
+
   .hero-social-links {
     justify-content: center;
   }
+}
 
-  .badge-pill {
-    margin-left: auto;
-    margin-right: auto;
+@media (max-width: 576px) {
+  .home-section {
+    padding-top: 1rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .profile-wrapper {
+    width: 124px;
+    height: 124px;
+  }
+
+  .hero-title {
+    font-size: 2rem;
+  }
+
+  .hero-btns {
+    gap: 0.5rem;
   }
 }
 

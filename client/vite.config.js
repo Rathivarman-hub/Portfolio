@@ -6,7 +6,12 @@ import svgr from 'vite-plugin-svgr'
 
 export default defineConfig({
   cacheDir: path.join(os.tmpdir(), 'vite-portfolio-client'),
-  plugins: [react(), svgr()],
+  plugins: [
+    react({
+      exclude: [/node_modules/, /vite-portfolio-client/],
+    }),
+    svgr(),
+  ],
   server: {
     port: 5173,
     open: true,

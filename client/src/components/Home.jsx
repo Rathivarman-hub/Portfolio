@@ -1,9 +1,14 @@
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { FaGithub, FaLinkedin } from 'react-icons/fa';
-import { FiArrowDown, FiMail } from 'react-icons/fi';
+import { FiArrowDown, FiDownload, FiMail } from 'react-icons/fi';
 import { SiLeetcode } from 'react-icons/si';
 import profileImg from '../assets/Photo.jpeg';
+import profileImg1 from '../assets/image.png';
+import resume from '../assets/Resume.pdf';
 import './Home.css';
+
+const HeroScene3D = lazy(() => import('./HeroScene3D'));
 
 const heroStagger = {
   hidden: { opacity: 0 },
@@ -30,14 +35,30 @@ const heroItemReduced = {
 export default function Home() {
   const prefersReducedMotion = useReducedMotion();
   const item = prefersReducedMotion ? heroItemReduced : heroItem;
+  const sectionRef = useRef(null);
+  const [heroInView, setHeroInView] = useState(true);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return undefined;
+    const observer = new IntersectionObserver(
+      ([entry]) => setHeroInView(entry.isIntersecting),
+      { threshold: 0.05 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   const scrollTo = (e, selector) => {
     e.preventDefault();
+    if (selector === '#projects') {
+      window.dispatchEvent(new CustomEvent('projects:enter'));
+    }
     document.querySelector(selector)?.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
-    <section id="home" className="home-section">
+    <section id="home" ref={sectionRef} className="home-section">
       {/* Background orbs */}
       <div className="hero-orb hero-orb-1" aria-hidden="true" />
       <div className="hero-orb hero-orb-2" aria-hidden="true" />
@@ -65,14 +86,9 @@ export default function Home() {
             </motion.p>
 
             <motion.p className="hero-description" variants={item}>
-              MERN Stack Developer focused on building scalable web applications, secure authentication systems,
+              Focused on building scalable web applications, secure authentication systems,
               and performant user experiences. Currently strengthening DSA and system design skills for product engineering roles.
             </motion.p>
-
-            <motion.div className="trust-row" variants={item} aria-hidden="false">
-              <div className="trust-badge">MERN Stack Developer</div>
-              <div className="trust-badge">DSA Learner</div>
-            </motion.div>
 
             <motion.div className="hero-btns" variants={item}>
               <a
@@ -80,7 +96,14 @@ export default function Home() {
                 className="btn-primary-grad"
                 onClick={(e) => scrollTo(e, '#projects')}
               >
-                View Projects <FiArrowDown />
+                View Projects <FiArrowDown aria-hidden="true" />
+              </a>
+              <a
+                href={resume}
+                download="Rathivarman_P_Resume.pdf"
+                className="btn-outline-grad"
+              >
+                <FiDownload aria-hidden="true" /> Resume
               </a>
               <a
                 href="https://leetcode.com/u/Rathivarman_05/"
@@ -88,23 +111,23 @@ export default function Home() {
                 rel="noreferrer"
                 className="btn-outline-grad"
               >
-                <SiLeetcode /> LeetCode
+                <SiLeetcode aria-hidden="true" /> LeetCode
               </a>
               <a
                 href="#contact"
                 className="btn-outline-grad"
                 onClick={(e) => scrollTo(e, '#contact')}
               >
-                <FiMail /> Contact Me
+                <FiMail aria-hidden="true" /> Contact Me
               </a>
             </motion.div>
 
             <motion.div className="hero-social-links" variants={item}>
               <a href="https://github.com/Rathivarman-hub" target="_blank" rel="noreferrer" className="hero-social-link">
-                <FaGithub /> GitHub
+                <FaGithub aria-hidden="true" /> GitHub
               </a>
               <a href="https://www.linkedin.com/in/rathivarman-p/" target="_blank" rel="noreferrer" className="hero-social-link">
-                <FaLinkedin /> LinkedIn
+                <FaLinkedin aria-hidden="true" /> LinkedIn
               </a>
             </motion.div>
           </motion.div>
@@ -123,6 +146,9 @@ export default function Home() {
               ease: [0.16, 1, 0.3, 1],
             }}
           >
+            <Suspense fallback={null}>
+              <HeroScene3D isInView={heroInView} reducedMotion={Boolean(prefersReducedMotion)} />
+            </Suspense>
             <div className="profile-wrapper">
               <div className="profile-ring" />
               <img

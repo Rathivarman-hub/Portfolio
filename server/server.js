@@ -11,6 +11,7 @@ import contactRoutes from './routes/contactRoutes.js';
 connectDB();
 
 const app = express();
+app.set('trust proxy', 1);
 
 // Middleware
 const allowedOrigins = process.env.ALLOWED_ORIGINS

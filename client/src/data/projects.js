@@ -2,6 +2,7 @@ import booking from '../assets/booking.webp';
 import vendorBridge from '../assets/vendorbridge.webp';
 import stock from '../assets/stockzen.webp';
 import evcharging from '../assets/evcharging.png';
+import synexia from '../assets/synexia.png';
 
 export const projects = [
   {
@@ -52,10 +53,10 @@ export const projects = [
     problem:
       'Appointment systems need verified users, conflict-free slot booking, and different permissions for organisers and admins.',
     features: [
+      'Multi-step booking wizard with conflict-free slot selection',
       'OTP-based registration and authentication',
       'Role-based access for Participants, Organisers, and Admins',
-      'Slot booking and booking management dashboard',
-      'RESTful API with JWT-secured routes',
+      'RESTful API with JWT-secured routes and automated deployment',
     ],
     challenges: [
       'Built OTP verification flow with secure token handling to prevent unauthorized bookings.',
@@ -64,7 +65,7 @@ export const projects = [
     ],
     image: booking,
     technologies: ['React', 'Node.js', 'Express.js', 'MongoDB', 'Vite', 'JWT', 'OTP Authentication'],
-    githubLink: 'https://github.com/Rathivarman-hub/hackathon-booking',
+    githubLink: 'https://github.com/Rathivarman-hub/appointment-booking',
     liveLink: 'https://appopintment-booking.vercel.app/',
     category: 'Full Stack',
     featured: true,
@@ -75,19 +76,20 @@ export const projects = [
     title: 'StockZen — Inventory Management',
     tagline: 'Real-time inventory tracking with stock in/out workflows',
     description:
-      'A MERN inventory system for product tracking, stock movements, and dashboard analytics with a modern dark UI.',
+      'A MERN inventory system for product tracking, atomic stock movements, barcode scanning, CSV import, audit logs, and a Gemini-powered query assistant.',
     problem:
       'Small teams need a lightweight way to track stock levels, record movements, and spot low inventory without spreadsheet chaos.',
     features: [
-      'Dynamic inventory dashboard with live stock counts',
-      'Stock in/out management with automated updates',
-      'Product CRUD with category organization',
-      'Responsive dark UI optimized for daily use',
+      'Dynamic inventory dashboard with live stock counts and low-stock alerts',
+      'Barcode scanning for fast product lookup and stock updates',
+      'CSV import for bulk product onboarding',
+      'Atomic $inc stock in/out updates with audit logs',
+      'Integrated Gemini chatbot for inventory queries',
     ],
     challenges: [
-      'Kept stock counts consistent by updating inventory atomically on each in/out transaction.',
-      'Built dashboard queries to surface low-stock items without heavy client-side computation.',
-      'Balanced UX clarity with a dark theme suitable for extended operational use.',
+      'Kept stock counts consistent under concurrent updates using atomic MongoDB $inc operations and audit logging.',
+      'Integrated barcode scanning and CSV import to streamline bulk and floor-level inventory workflows.',
+      'Built a Gemini-powered chatbot interface to query inventory status in natural language.',
     ],
     image: stock,
     technologies: ['React', 'Node.js', 'Express.js', 'MongoDB', 'Mongoose', 'Axios'],
@@ -134,8 +136,51 @@ export const projects = [
       'Resend',
       'Nodemailer',
     ],
-    githubLink: 'https://github.com/Rathivarman-hub/EV-charging-website',
+    githubLink: 'https://github.com/Rathivarman-hub/EVcharging',
     liveLink: 'https://evcharging-one.vercel.app/',
+    category: 'Full Stack',
+    featured: true,
+  },
+  {
+    _id: '5',
+    slug: 'synexia',
+    title: 'Synexia — Coding Assessment Platform',
+    tagline: 'Online coding assessments with multi-language editing and compiler integration',
+    description:
+      'An online coding assessment platform with multi-language code editing, compiler integration, role-based access, automated submission, warning tracking, submission locking, test-case-based scoring, student-specific code storage, and an admin dashboard.',
+    problem:
+      'Conducting fair, scalable online coding assessments requires multi-language code execution, isolated per-student code storage, proctoring warnings, and automated test-case scoring.',
+    features: [
+      'Multi-language code editing with compiler integration',
+      'Role-based access control and admin dashboard',
+      'Automated submission, warning tracking, and submission locking',
+      'Test-case-based scoring and student-specific code storage',
+    ],
+    challenges: [
+      'Managing student-specific code storage alongside automated test-case scoring.',
+      'Enforcing warning tracking and submission locking during timed assessments.',
+    ],
+    image: synexia,
+    technologies: [
+      'React',
+      'Vite',
+      'Bootstrap',
+      'Monaco Editor',
+      'Node.js',
+      'Express.js',
+      'REST APIs',
+      'MongoDB',
+      'Mongoose',
+      'JWT',
+      'RBAC',
+      'bcrypt',
+      'Judge0 API',
+      'Piston API',
+      'Socket.io',
+      'Axios',
+    ],
+    githubLink: 'https://github.com/Rathivarman-hub/Synexia',
+    liveLink: 'https://synexia-egs.vercel.app/',
     category: 'Full Stack',
     featured: true,
   },

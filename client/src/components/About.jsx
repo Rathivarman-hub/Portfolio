@@ -6,7 +6,7 @@ const timeline = [
   {
     year: '2023 – 2027',
     title: 'B.Tech Computer Science and Business Systems',
-    org: 'E.G.S Pillay Engineering College',
+    org: 'E.G.S Pillay Engineering College — CGPA: 7.9 (Zero Backlogs)',
   },
   {
     year: '2021 – 2023',
@@ -91,7 +91,7 @@ export default function About() {
                         <div className="timeline-dot" />
                         <div className="timeline-content glass-card interactive-card">
                           <span className="timeline-year">{item.year}</span>
-                          <h4 className="timeline-title">{item.title}</h4>
+                          <h3 className="timeline-title">{item.title}</h3>
                           <span className="timeline-org">{item.org}</span>
                         </div>
                       </div>

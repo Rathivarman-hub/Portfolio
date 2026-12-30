@@ -35,10 +35,10 @@ export default function Footer() {
 
           <div className="footer-social">
             <a href="https://github.com/Rathivarman-hub" target="_blank" rel="noreferrer" aria-label="GitHub">
-              <FaGithub />
+              <FaGithub aria-hidden="true" />
             </a>
             <a href="https://www.linkedin.com/in/rathivarman-p/" target="_blank" rel="noreferrer" aria-label="LinkedIn">
-              <FaLinkedin />
+              <FaLinkedin aria-hidden="true" />
             </a>
           </div>
         </div>

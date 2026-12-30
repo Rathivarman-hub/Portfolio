@@ -10,10 +10,10 @@ This is my personal portfolio website. I built it from scratch using the MERN st
 
 - A home section with a short intro and my resume download
 - An about section with my education and internship timeline
-- A skills section grouped by category (Frontend, Backend, Database, Security, Tools)
-- A projects section that pulls data from MongoDB — not hardcoded
-- A certificates section with the ones I've earned so far
-- A contact form that actually sends emails via Gmail OAuth2 + Nodemailer
+- A skills section grouped by category (Frontend, Backend & Database, Tools)
+- A projects section with case-study modals (and shareable `#slug` URLs) backed by `src/data/projects.js` and MongoDB
+- A certificates section with earned credentials
+- A rate-limited contact form that sends emails via the Gmail API (OAuth2)
 
 ---
 
@@ -28,9 +28,9 @@ This is my personal portfolio website. I built it from scratch using the MERN st
 
 **Backend**
 - Node.js + Express 5
-- MongoDB + Mongoose
-- Nodemailer + Google OAuth2 (for the contact form)
-- dotenv, CORS
+- MongoDB + Mongoose 9
+- Google Gmail API (`googleapis` OAuth2) for the contact form
+- `express-rate-limit`, `dotenv`, `cors`
 
 ---
 
@@ -53,7 +53,7 @@ portfolio/
 │   ├── controllers/
 │   ├── models/
 │   ├── routes/           # /api/projects, /api/skills, /api/contact
-│   ├── scripts/          # seed.js to populate the database
+│   ├── scripts/          # updateDbProjects.js utility script
 │   ├── services/
 │   └── server.js
 │
@@ -86,6 +86,7 @@ Create a `.env` file inside `server/`:
 PORT=5000
 MONGO_URI=your_mongodb_connection_string
 ALLOWED_ORIGINS=http://localhost:5173
+ADMIN_KEY=your_admin_api_key
 
 GMAIL_CLIENT_ID=your_google_client_id
 GMAIL_CLIENT_SECRET=your_google_client_secret
@@ -102,13 +103,13 @@ npm start         # production
 
 API runs at `http://localhost:5000`.
 
-**3. Seed the database**
+**3. Update existing DB projects (optional)**
 
 ```bash
-npm run seed
+node scripts/updateDbProjects.js
 ```
 
-This fills MongoDB with the default projects and skills.
+Marks existing MongoDB project documents as `featured: true`. The frontend also includes fallback project data in `client/src/data/projects.js`.
 
 **4. Set up the frontend**
 
@@ -167,14 +168,15 @@ Frontend runs at `http://localhost:5173`.
 
 | Project | Stack | Live |
 |---|---|---|
-| VendorBridge – Procurement ERP | React, Node.js, MongoDB, Socket.io, JWT, Cloudinary | [Demo](https://vendor-bridge-erp-system.vercel.app/) |
-| Booking Platform | React, Node.js, MongoDB, JWT, OTP Auth | [Demo](https://appopintment-booking.vercel.app/) |
-| StockZen – Inventory Management | React, Node.js, MongoDB, Framer Motion | [Demo](https://stockzen-ims.vercel.app/) |
+| VendorBridge — Procurement ERP | React 18, Node.js, Express, MongoDB, Socket.io, JWT, Cloudinary, Gmail OAuth2 | [Demo](https://vendor-bridge-erp-system.vercel.app/) |
+| Booking Platform | React, Node.js, Express, MongoDB, JWT, OTP Auth | [Demo](https://appopintment-booking.vercel.app/) |
+| StockZen — Inventory Management | React, Node.js, Express, MongoDB, Mongoose | [Demo](https://stockzen-ims.vercel.app/) |
+| EV Charging Station Booking | React 19, Node.js, Express 5, MongoDB, Socket.IO, JWT | [Demo](https://evcharging-one.vercel.app/) |
 
 ---
 
 ## About me
 
-I'm Rathivarman, a third-year B.Tech CSBS student at E.G.S Pillay Engineering College (2023–2027). I've interned as a Frontend Developer at CodeAlpha and as a Full Stack Developer at Cognifyz Technologies. I mostly work with the MERN stack and enjoy building things that are actually useful.
+I'm Rathivarman, a final-year B.Tech CSBS student at E.G.S Pillay Engineering College (2023–2027, CGPA 7.9, zero backlogs). I've interned as a Frontend Developer at CodeAlpha and as a Full Stack Developer at Cognifyz Technologies. I mostly work with the MERN stack and enjoy building things that are actually useful.
 
 - GitHub: [Rathivarman-hub](https://github.com/Rathivarman-hub)

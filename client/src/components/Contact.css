@@ -85,7 +85,7 @@ a.contact-value:hover {
 .form-input-custom {
   width: 100%;
   background: var(--bg-secondary);
-  border: 1.5px solid var(--border-color);
+  border: 1.5px solid var(--input-border, #64748B);
   border-radius: 12px;
   padding: 12px 16px;
   color: var(--text-primary);
@@ -112,12 +112,12 @@ a.contact-value:hover {
 }
 
 .form-input-custom.is-invalid {
-  border-color: #ef4444;
+  border-color: var(--danger);
 }
 
 .field-error {
-  font-size: 0.8rem;
-  color: #ef4444;
+  font-size: 0.8125rem;
+  color: var(--danger);
   margin-top: 6px;
   display: flex;
   align-items: center;
@@ -137,17 +137,16 @@ a.contact-value:hover {
 
 .alert-success-custom {
   background: rgba(34, 197, 94, 0.1);
-  border: 1px solid rgba(34, 197, 94, 0.25);
-  color: #22c55e;
+  border: 1px solid rgba(34, 197, 94, 0.3);
+  color: var(--success);
 }
 
 .alert-error-custom {
   background: rgba(239, 68, 68, 0.1);
-  border: 1px solid rgba(239, 68, 68, 0.25);
-  color: #ef4444;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: var(--danger);
 }
 
-.contact-section h4,
-.contact-section h5 {
+.contact-section h3 {
   color: var(--text-primary);
 }

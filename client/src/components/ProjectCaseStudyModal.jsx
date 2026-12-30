@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { FiX } from 'react-icons/fi';
+import { FiBookOpen, FiX } from 'react-icons/fi';
 import { FaGithub, FaExternalLinkAlt } from 'react-icons/fa';
 import { projects as defaultProjects } from '../data/projects';
 import './ProjectCaseStudyModal.css';
@@ -118,7 +118,7 @@ export default function ProjectCaseStudyModal({ project, onClose }) {
           onClick={onClose}
           aria-label="Close case study"
         >
-          <FiX />
+          <FiX aria-hidden="true" />
         </button>
 
         <div className="case-study-hero">
@@ -134,12 +134,17 @@ export default function ProjectCaseStudyModal({ project, onClose }) {
             <div className="case-study-actions">
               {project.liveLink && (
                 <a href={project.liveLink} target="_blank" rel="noreferrer" className="btn-primary-grad btn-sm-proj">
-                  <FaExternalLinkAlt /> Live Demo
+                  <FaExternalLinkAlt aria-hidden="true" /> Live Demo
                 </a>
               )}
               {project.githubLink && (
                 <a href={project.githubLink} target="_blank" rel="noreferrer" className="btn-outline-grad btn-sm-proj">
-                  <FaGithub /> Source Code
+                  <FaGithub aria-hidden="true" /> Source Code
+                </a>
+              )}
+              {project.readmeLink && (
+                <a href={project.readmeLink} target="_blank" rel="noreferrer" className="btn-outline-grad btn-sm-proj">
+                  <FiBookOpen aria-hidden="true" /> README
                 </a>
               )}
             </div>
@@ -165,15 +170,7 @@ export default function ProjectCaseStudyModal({ project, onClose }) {
             <h3>Tech Stack</h3>
             <div className="case-study-tech">
               {(project.technologies || []).map((tech) => (
-                <span
-                  key={tech}
-                  className="tech-tag"
-                  style={{
-                    color: techColors[tech] || techColors.default,
-                    borderColor: `${techColors[tech] || techColors.default}30`,
-                    background: `${techColors[tech] || techColors.default}12`,
-                  }}
-                >
+                <span key={tech} className="tech-tag">
                   {tech}
                 </span>
               ))}

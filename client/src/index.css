@@ -31,6 +31,28 @@ body {
   overflow: visible;
 }
 
+.skip-to-content {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 1000001;
+  background: var(--btn-solid-bg, #2563EB);
+  color: #FFFFFF;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.875rem;
+  text-decoration: none;
+  transition: top 0.15s ease;
+}
+
+.skip-to-content:focus {
+  top: 16px;
+  outline: 2px solid #FFFFFF;
+  outline-offset: 2px;
+  color: #FFFFFF;
+}
+
 section[id] {
   scroll-margin-top: calc(72px + 8px);
   scroll-margin-top: calc(var(--navbar-height-desktop, 72px) + 8px);
@@ -155,8 +177,8 @@ section[id] {
 }
 
 .btn-primary-grad {
-  background: var(--gradient-primary);
-  color: white;
+  background: var(--btn-solid-bg, #2563EB);
+  color: #FFFFFF;
   border: none;
   padding: 10px 20px;
   border-radius: var(--radius-button, 8px);
@@ -164,6 +186,7 @@ section[id] {
   font-size: 0.95rem;
   cursor: pointer;
   transition: transform var(--duration-fast) var(--ease-out),
+              background-color var(--duration-fast) var(--ease-out),
               box-shadow var(--duration-fast) var(--ease-out);
   position: relative;
   overflow: hidden;
@@ -174,20 +197,14 @@ section[id] {
 }
 
 .btn-primary-grad::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: rgba(255,255,255,0.1);
-  opacity: 0;
-  transition: opacity 0.3s ease;
+  display: none;
 }
 
-.btn-primary-grad:hover::before { opacity: 1; }
-
 .btn-primary-grad:hover {
-  transform: scale(1.03);
-  box-shadow: 0 14px 40px rgba(37, 99, 235, 0.18);
-  color: white;
+  transform: translateY(-2px);
+  background: var(--btn-solid-hover, #1D4ED8);
+  box-shadow: 0 10px 24px rgba(37, 99, 235, 0.25);
+  color: #FFFFFF;
 }
 
 .btn-outline-grad {
@@ -242,8 +259,8 @@ section[id] {
   width: 48px;
   height: 48px;
   border-radius: 50%;
-  background: var(--gradient-primary);
-  color: white;
+  background: var(--btn-solid-bg, #2563EB);
+  color: #FFFFFF;
   border: none;
   cursor: pointer;
   display: flex;
@@ -266,6 +283,7 @@ section[id] {
 
 #back-to-top:hover {
   transform: translateY(-4px);
+  background: var(--btn-solid-hover, #1D4ED8);
   box-shadow: 0 8px 24px rgba(37, 99, 235, 0.55);
 }
 

@@ -349,6 +349,27 @@
   padding: 0.75rem 1rem 1rem;
 }
 
+.mobile-resume-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-button, 8px);
+  background: #2563EB;
+  color: #FFFFFF;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  min-height: 48px;
+}
+
+.mobile-resume-btn:hover {
+  background: #1D4ED8;
+  color: #FFFFFF;
+}
+
 .mobile-nav-link {
   text-decoration: none;
   color: var(--text-secondary);
