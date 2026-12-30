@@ -1,8 +1,11 @@
+import os from 'node:os'
+import path from 'node:path'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import svgr from 'vite-plugin-svgr'
 
 export default defineConfig({
+  cacheDir: path.join(os.tmpdir(), 'vite-portfolio-client'),
   plugins: [react(), svgr()],
   server: {
     port: 5173,
