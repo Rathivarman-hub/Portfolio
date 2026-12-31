@@ -38,19 +38,23 @@
   perspective: 1100px;
 }
 
+/* =========================================================
+   DESKTOP STAGE (1200px and wider): 3-zone grid
+   ========================================================= */
 .skills-hands-stage {
   position: relative;
   width: 100%;
-  max-width: 1100px;
-  min-height: 620px;
+  max-width: 1120px;
   margin: 0 auto;
+  padding: 32px 32px 0 32px;
   border-radius: 20px;
   background: radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.08) 0%, rgba(15, 23, 42, 0.65) 75%);
   border: 1px solid rgba(96, 165, 250, 0.22);
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  column-gap: 28px;
+  align-items: stretch;
   overflow: visible;
 }
 
@@ -67,17 +71,6 @@
   height: 100%;
   pointer-events: none;
   z-index: 2;
-  transform: rotateX(4deg);
-}
-
-.skills-hands-cat-label {
-  font-family: 'Outfit', 'Poppins', sans-serif;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  pointer-events: none;
-  transition: opacity 0.2s ease;
 }
 
 .skills-hands-canvas {
@@ -89,10 +82,127 @@
   z-index: 3;
 }
 
-/* Centered Open-Hands Portrait */
+/* Side Zones */
+.skills-zone {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 48px;
+}
+
+.skills-zone-left {
+  justify-content: space-between;
+  gap: 44px;
+}
+
+.skills-zone-right {
+  justify-content: flex-start;
+  gap: 40px;
+}
+
+/* Skill Groups & Headings */
+.skills-group {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.skills-group-heading {
+  position: relative;
+  z-index: 6;
+  margin: 0 0 18px 0;
+  padding: 2px 10px;
+  font-family: 'Outfit', 'Poppins', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  text-align: center;
+  line-height: 1.2;
+  transition: opacity 0.2s ease;
+}
+
+/* Group Grids with Fixed Equal Slots */
+.skills-group-grid {
+  width: 100%;
+  display: grid;
+  justify-items: center;
+  align-items: start;
+}
+
+/* Full Stack: 8 skills in a neat 3-3-2 arc grid */
+.skills-grid-fullstack {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  column-gap: 8px;
+  row-gap: 30px;
+}
+
+.skills-slot-fullstack {
+  grid-column: span 2;
+}
+
+.skills-slot-fullstack.skills-arc-row-2.skills-arc-col-0 {
+  grid-column: 2 / span 2;
+}
+
+.skills-slot-fullstack.skills-arc-row-2.skills-arc-col-1 {
+  grid-column: 4 / span 2;
+}
+
+/* Neat arc curvature on desktop */
+.skills-slot-fullstack.skills-arc-col-0,
+.skills-slot-fullstack.skills-arc-col-2 {
+  transform: translateY(8px);
+}
+
+.skills-slot-fullstack.skills-arc-col-1 {
+  transform: translateY(-10px);
+}
+
+.skills-slot-fullstack.skills-arc-row-2 {
+  transform: translateY(4px);
+}
+
+/* Database: 1 skill centered */
+.skills-grid-database {
+  grid-template-columns: minmax(96px, 120px);
+  justify-content: center;
+}
+
+/* Languages: 2 skills in equal fixed slots */
+.skills-grid-languages {
+  grid-template-columns: repeat(2, minmax(92px, 112px));
+  justify-content: center;
+  column-gap: 16px;
+}
+
+/* Tools: even 3-column grid */
+.skills-grid-tools {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 10px;
+  row-gap: 30px;
+}
+
+/* Individual Skill Slot */
+.skills-slot {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: center;
+}
+
+/* Centered Open-Hands Portrait resting on bottom edge */
 .skills-portrait-wrap {
   position: relative;
-  z-index: 1;
+  z-index: 4;
+  align-self: end;
+  justify-self: center;
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -103,7 +213,7 @@
 .skills-portrait-img {
   display: block;
   width: auto;
-  height: 500px;
+  height: 450px;
   max-width: 100%;
   object-fit: contain;
   mask-image: linear-gradient(to bottom, black 82%, transparent 100%);
@@ -144,22 +254,6 @@
 }
 
 /* Skill Nodes */
-.skills-hands-nodes {
-  position: absolute;
-  inset: 0;
-  z-index: 4;
-  pointer-events: none;
-}
-
-.skills-hand-node-anchor {
-  position: absolute;
-  transform: translate(-50%, -50%);
-  pointer-events: auto;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
 .skills-hand-node-btn {
   width: 44px;
   height: 44px;
@@ -199,16 +293,17 @@
 
 .skills-hand-node-label {
   display: block;
-  margin-top: 4px;
-  padding: 2px 7px;
+  margin-top: 6px;
+  padding: 2px 6px;
   border-radius: 6px;
   background: rgba(15, 23, 42, 0.88);
   color: #F1F5F9;
   border: 1px solid rgba(148, 163, 184, 0.25);
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   font-weight: 600;
-  line-height: 1.25;
-  white-space: nowrap;
+  line-height: 1.2;
+  max-width: 102px;
+  white-space: normal;
   text-align: center;
   pointer-events: none;
 }
@@ -219,22 +314,56 @@
   border-color: rgba(100, 116, 139, 0.3);
 }
 
-@media (max-width: 767.98px) {
+/* =========================================================
+   TABLET (768px to 1199.98px): Photo on top, 2 group cols
+   ========================================================= */
+@media (max-width: 1199.98px) {
   .skills-hands-stage {
-    min-height: 760px;
-    align-items: flex-start;
-  }
-
-  .skills-hands-svg {
-    transform: none;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto;
+    row-gap: 24px;
+    column-gap: 28px;
+    padding: 24px 32px 32px 32px;
   }
 
   .skills-portrait-wrap {
-    padding-top: 0.75rem;
+    grid-column: 1 / -1;
+    order: -1;
+    align-self: center;
+    padding-top: 0;
   }
 
   .skills-portrait-img {
-    height: 220px;
+    height: 270px;
+  }
+
+  .skills-zone {
+    padding-bottom: 0;
+    justify-content: flex-start;
+    gap: 32px;
+  }
+
+  .skills-slot-fullstack.skills-arc-col-0,
+  .skills-slot-fullstack.skills-arc-col-1,
+  .skills-slot-fullstack.skills-arc-col-2,
+  .skills-slot-fullstack.skills-arc-row-2 {
+    transform: none;
+  }
+}
+
+/* =========================================================
+   MOBILE (below 768px): Photo on top, 1 group column
+   ========================================================= */
+@media (max-width: 767.98px) {
+  .skills-hands-stage {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 20px 38px 28px 38px;
+    row-gap: 24px;
+    column-gap: 0;
+  }
+
+  .skills-portrait-img {
+    height: 210px;
   }
 
   .skills-palm-hotspot {
@@ -243,20 +372,33 @@
   }
 
   .skills-hand-node-btn {
-    width: 36px;
-    height: 36px;
+    width: 38px;
+    height: 38px;
   }
 
-  .skills-hands-cat-label {
-    font-size: 12px;
+  .skills-zone {
+    gap: 28px;
+  }
+
+  .skills-group-heading {
+    font-size: 0.78rem;
+    margin-bottom: 14px;
+  }
+
+  .skills-grid-fullstack,
+  .skills-grid-tools {
+    column-gap: 6px;
+    row-gap: 16px;
+  }
+
+  .skills-hand-node-label {
+    font-size: 0.68rem;
+    max-width: 92px;
+    padding: 2px 5px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .skills-hands-svg {
-    transform: none;
-  }
-
   .skills-hand-node-btn:hover {
     transform: none;
   }

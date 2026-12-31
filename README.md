@@ -8,9 +8,9 @@ This is my personal portfolio website. I built it from scratch using the MERN st
 
 ## What's on the site
 
-- A home section with a short intro and my resume download
+- A home section with a 3D hero scene, short intro, and resume download
 - An about section with my education and internship timeline
-- A skills section grouped by category (Frontend, Backend & Database, Tools)
+- An interactive skills section grouped into **Full Stack**, **Database**, **Languages**, and **Tools**, with palm-anchored SVG branches on desktop (`>= 1200px`), responsive headed grids on tablet and mobile, and dark/light theme support
 - A projects section with case-study modals (and shareable `#slug` URLs) backed by `src/data/projects.js` and MongoDB
 - A certificates section with earned credentials
 - A rate-limited contact form that sends emails via the Gmail API (OAuth2)
@@ -20,7 +20,8 @@ This is my personal portfolio website. I built it from scratch using the MERN st
 ## Tech used
 
 **Frontend**
-- React 19 + Vite
+- React 19 + Vite 7
+- Three.js (`@react-three/fiber`) for the 3D hero scene
 - Framer Motion for animations
 - Bootstrap 5 for layout
 - Axios for API calls
@@ -172,6 +173,7 @@ Frontend runs at `http://localhost:5173`.
 | Booking Platform | React, Node.js, Express, MongoDB, JWT, OTP Auth | [Demo](https://appopintment-booking.vercel.app/) |
 | StockZen — Inventory Management | React, Node.js, Express, MongoDB, Mongoose | [Demo](https://stockzen-ims.vercel.app/) |
 | EV Charging Station Booking | React 19, Node.js, Express 5, MongoDB, Socket.IO, JWT | [Demo](https://evcharging-one.vercel.app/) |
+| Synexia — Coding Assessment Platform | React, Vite, Monaco Editor, Node.js, Express.js, MongoDB, JWT, RBAC, Judge0/Piston API, Socket.io | [Demo](https://synexia-egs.vercel.app/) |
 
 ---
 
