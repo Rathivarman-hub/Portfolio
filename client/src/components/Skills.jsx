@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import openHandsImg from '../assets/portrait-open-hands.png';
+import openHandsImg from '../assets/portrait-open-hands.webp';
 import './Skills.css';
 
 import {
@@ -556,11 +556,7 @@ export default function Skills() {
                       />
                     </button>
 
-                    {isActive && (
-                      <div className="skills-hand-tooltip" role="status">
-                        {skill.name}
-                      </div>
-                    )}
+                    <span className="skills-hand-node-label">{skill.name}</span>
                   </motion.div>
                 );
               })}

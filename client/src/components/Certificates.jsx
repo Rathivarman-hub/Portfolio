@@ -3,11 +3,11 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { FaExternalLinkAlt } from 'react-icons/fa';
 import { FiChevronLeft, FiChevronRight, FiPause, FiPlay, FiX } from 'react-icons/fi';
 import './Certificates.css';
-import CA from '../assets/CA.png';
-import OB from '../assets/OB.png';
-import TCS from '../assets/TCS.png';
+import CA from '../assets/CA.webp';
+import OB from '../assets/OB.webp';
+import TCS from '../assets/TCS.webp';
 import HCI from '../assets/HCI.webp';
-import cognifzy from '../assets/Cognifzy.png';
+import cognifzy from '../assets/Cognifzy.webp';
 
 const certs = [
   {

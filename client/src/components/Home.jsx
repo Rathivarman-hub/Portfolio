@@ -10,7 +10,7 @@ import {
   SiNodedotjs,
   SiReact,
 } from 'react-icons/si';
-import profileImg from '../assets/portrait.png';
+import profileImg from '../assets/portrait.webp';
 import resume from '../assets/Resume.pdf';
 import './Home.css';
 

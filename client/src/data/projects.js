@@ -1,8 +1,8 @@
 import booking from '../assets/booking.webp';
 import vendorBridge from '../assets/vendorbridge.webp';
 import stock from '../assets/stockzen.webp';
-import evcharging from '../assets/evcharging.png';
-import synexia from '../assets/synexia.png';
+import evcharging from '../assets/evcharging.webp';
+import synexia from '../assets/synexia.webp';
 
 export const projects = [
   {
@@ -15,7 +15,7 @@ export const projects = [
     problem:
       'Manual vendor quote collection and PO tracking create delays, data silos, and approval bottlenecks in procurement teams.',
     features: [
-      '4-role RBAC (Admin, Manager, Vendor, User)',
+      '4-role RBAC (Admin, Manager, Procurement Officer, Vendor)',
       'RFQ creation, quotation comparison, and PO lifecycle',
       'Real-time notifications via Socket.io',
       'Gmail OAuth2 email integration',
@@ -49,13 +49,13 @@ export const projects = [
     title: 'Booking Platform',
     tagline: 'Secure slot booking with OTP verification and role-based access',
     description:
-      'A MERN booking platform where users register with OTP verification, book time slots, and manage reservations across participant, organiser, and admin roles.',
+      'A MERN booking platform where users register with OTP verification, book time slots, and manage reservations across Customer, Organiser, and Admin roles.',
     problem:
       'Appointment systems need verified users, conflict-free slot booking, and different permissions for organisers and admins.',
     features: [
       'Multi-step booking wizard with conflict-free slot selection',
       'OTP-based registration and authentication',
-      'Role-based access for Participants, Organisers, and Admins',
+      'Role-based access for Customer, Organiser, and Admin roles',
       'RESTful API with JWT-secured routes and automated deployment',
     ],
     challenges: [
