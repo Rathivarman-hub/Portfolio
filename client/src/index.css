@@ -22,8 +22,7 @@ body {
   background-color: var(--bg-primary);
   color: var(--text-primary);
   line-height: 1.6;
-  padding-top: 72px; /* fallback desktop */
-  padding-top: var(--navbar-height-desktop, 72px);
+  padding-top: 0;
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
@@ -60,13 +59,13 @@ section[id] {
 
 @media (max-width: 991px) {
   html {
-    scroll-padding-top: calc(var(--navbar-height-mobile, 68px) + 8px);
+    scroll-padding-top: calc(var(--navbar-height-mobile, 72px) + 8px);
   }
   body {
-    padding-top: var(--navbar-height-mobile, 68px);
+    padding-top: 0;
   }
   section[id] {
-    scroll-margin-top: calc(var(--navbar-height-mobile, 68px) + 8px);
+    scroll-margin-top: calc(var(--navbar-height-mobile, 72px) + 8px);
   }
 }
 

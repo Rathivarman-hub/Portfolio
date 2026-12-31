@@ -36,6 +36,10 @@ export default function Experience() {
   const sectionRef = useRef(null);
   const hasPlayedRef = useRef(false);
   const [visible, setVisible] = useState(prefersReducedMotion);
+  const [isInView, setIsInView] = useState(true);
+  const [isTabVisible, setIsTabVisible] = useState(() =>
+    typeof document !== 'undefined' ? document.visibilityState === 'visible' : true
+  );
   const [isMobile, setIsMobile] = useState(() =>
     typeof window !== 'undefined' ? window.matchMedia('(max-width: 767.98px)').matches : false
   );
@@ -46,6 +50,12 @@ export default function Experience() {
     update();
     mq.addEventListener('change', update);
     return () => mq.removeEventListener('change', update);
+  }, []);
+
+  useEffect(() => {
+    const onVis = () => setIsTabVisible(document.visibilityState === 'visible');
+    document.addEventListener('visibilitychange', onVis);
+    return () => document.removeEventListener('visibilitychange', onVis);
   }, []);
 
   const triggerEntrance = useCallback(() => {
@@ -75,6 +85,7 @@ export default function Experience() {
 
     const observer = new IntersectionObserver(
       ([entry]) => {
+        setIsInView(entry.isIntersecting);
         if (entry.isIntersecting) {
           if (entry.intersectionRatio >= 0.12) triggerEntrance();
         } else {
@@ -89,11 +100,16 @@ export default function Experience() {
     return () => observer.disconnect();
   }, [prefersReducedMotion, triggerEntrance]);
 
-  const startX = isMobile ? 16 : 36;
-  const startRotateY = isMobile ? -18 : -42;
+  const startX = isMobile ? 14 : 32;
+  const startRotateY = isMobile ? -16 : -38;
+  const loopsPaused = !isInView || !isTabVisible || prefersReducedMotion;
 
   return (
-    <section id="experience" ref={sectionRef} className="section-padding experience-section">
+    <section
+      id="experience"
+      ref={sectionRef}
+      className={`section-padding experience-section ${loopsPaused ? 'exp-loops-paused' : ''}`}
+    >
       <div className="container content-width">
         <header className="section-header">
           <p className="section-label">Work</p>
@@ -112,73 +128,125 @@ export default function Experience() {
             transition={
               prefersReducedMotion
                 ? { duration: 0.01 }
-                : { duration: 0.85, ease: [0.16, 1, 0.3, 1] }
+                : { duration: 0.75, ease: [0.16, 1, 0.3, 1] }
             }
           />
 
-          {experiences.map((item, index) => (
-            <motion.div
-              key={`${item.year}-${item.org}`}
-              className="exp-timeline-item"
-              initial={
-                prefersReducedMotion
-                  ? false
-                  : { opacity: 0, x: startX, rotateY: startRotateY }
-              }
-              animate={
-                prefersReducedMotion || visible
-                  ? { opacity: 1, x: 0, rotateY: 0 }
-                  : { opacity: 0, x: startX, rotateY: startRotateY }
-              }
-              transition={
-                prefersReducedMotion
-                  ? { duration: 0.01 }
-                  : {
-                      duration: 0.55,
-                      delay: 0.25 + index * 0.28,
-                      ease: [0.16, 1, 0.3, 1],
+          {experiences.map((item, index) => {
+            const reachDelay = 0.22 + index * 0.34;
+            return (
+              <div key={`${item.year}-${item.org}`} className="exp-timeline-item">
+                {/* Timeline node */}
+                <motion.div
+                  className="exp-node"
+                  aria-hidden="true"
+                  initial={prefersReducedMotion ? false : { scale: 0.6, opacity: 0 }}
+                  animate={
+                    prefersReducedMotion || visible
+                      ? { scale: [0.6, 1.22, 1], opacity: 1 }
+                      : { scale: 0.6, opacity: 0 }
+                  }
+                  transition={
+                    prefersReducedMotion
+                      ? { duration: 0.01 }
+                      : { duration: 0.4, delay: reachDelay, ease: [0.16, 1, 0.3, 1] }
+                  }
+                >
+                  <div className="exp-node-dot" />
+                </motion.div>
+
+                {/* Short horizontal branch */}
+                <svg
+                  className="exp-branch-svg"
+                  viewBox="0 0 28 12"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <motion.line
+                    x1="0"
+                    y1="6"
+                    x2="28"
+                    y2="6"
+                    stroke="url(#expBranchGrad)"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    initial={prefersReducedMotion ? false : { pathLength: 0, opacity: 0 }}
+                    animate={
+                      prefersReducedMotion || visible
+                        ? { pathLength: 1, opacity: 1 }
+                        : { pathLength: 0, opacity: 0 }
                     }
-              }
-              style={{ transformPerspective: 900, transformOrigin: 'left center' }}
-            >
-              {/* Timeline node */}
-              <div className="exp-node">
-                <div className="exp-node-dot" style={{ background: item.color }} />
+                    transition={
+                      prefersReducedMotion
+                        ? { duration: 0.01 }
+                        : { duration: 0.24, delay: reachDelay + 0.08, ease: [0.16, 1, 0.3, 1] }
+                    }
+                  />
+                  <defs>
+                    <linearGradient id="expBranchGrad" x1="0" y1="0" x2="28" y2="0" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stopColor="#2563EB" />
+                      <stop offset="100%" stopColor="#60A5FA" />
+                    </linearGradient>
+                  </defs>
+                </svg>
+
+                {/* Card */}
+                <motion.article
+                  tabIndex={0}
+                  className="exp-card glass-card"
+                  initial={
+                    prefersReducedMotion
+                      ? false
+                      : { opacity: 0, x: startX, rotateY: startRotateY }
+                  }
+                  animate={
+                    prefersReducedMotion || visible
+                      ? { opacity: 1, x: 0, rotateY: 0 }
+                      : { opacity: 0, x: startX, rotateY: startRotateY }
+                  }
+                  transition={
+                    prefersReducedMotion
+                      ? { duration: 0.01 }
+                      : {
+                          duration: 0.48,
+                          delay: reachDelay + 0.16,
+                          ease: [0.16, 1, 0.3, 1],
+                        }
+                  }
+                  style={{ transformPerspective: 900, transformOrigin: 'left center' }}
+                >
+                  <div className="exp-card-header">
+                    <div className="exp-card-meta">
+                      <span className="exp-year">{item.year}</span>
+                      <span
+                        className="exp-type-badge"
+                        style={{
+                          color: item.color,
+                          background: `${item.color}18`,
+                          borderColor: `${item.color}35`,
+                        }}
+                      >
+                        {item.type}
+                      </span>
+                    </div>
+                    <div className="exp-org-row">
+                      <h3 className="exp-title">{item.title}</h3>
+                      <span className="exp-org">{item.org}</span>
+                    </div>
+                  </div>
+
+                  <ul className="exp-bullets">
+                    {item.bullets.map((bullet) => (
+                      <li key={bullet} className="exp-bullet">
+                        <span className="exp-bullet-dot" style={{ background: item.color }} aria-hidden="true" />
+                        {bullet}
+                      </li>
+                    ))}
+                  </ul>
+                </motion.article>
               </div>
-
-              {/* Card */}
-              <article className="exp-card glass-card">
-                <div className="exp-card-header">
-                  <div className="exp-card-meta">
-                    <span className="exp-year">{item.year}</span>
-                    <span
-                      className="exp-type-badge"
-                      style={{
-                        color: item.color,
-                        background: `${item.color}18`,
-                        borderColor: `${item.color}35`,
-                      }}
-                    >
-                      {item.type}
-                    </span>
-                  </div>
-                  <div className="exp-org-row">
-                    <h3 className="exp-title">{item.title}</h3>
-                    <span className="exp-org">{item.org}</span>
-                  </div>
-                </div>
-
-                <ul className="exp-bullets">
-                  {item.bullets.map((bullet) => (
-                    <li key={bullet} className="exp-bullet">
-                      <span className="exp-bullet-dot" style={{ background: item.color }} />
-                      {bullet}
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            </motion.div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

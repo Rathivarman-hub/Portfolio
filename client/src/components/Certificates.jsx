@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { FaExternalLinkAlt } from 'react-icons/fa';
-import { FiX } from 'react-icons/fi';
+import { FiChevronLeft, FiChevronRight, FiPause, FiPlay, FiX } from 'react-icons/fi';
 import './Certificates.css';
 import CA from '../assets/CA.png';
 import OB from '../assets/OB.png';
@@ -57,95 +57,8 @@ const certs = [
   },
 ];
 
-function CertificateCard({ cert, index, visible, isMobile, prefersReducedMotion, onOpen }) {
-  const [imgFailed, setImgFailed] = useState(false);
-  const showImage = Boolean(cert.image) && !imgFailed;
-  const startRotateY = isMobile ? 90 : 180;
-
-  return (
-    <div className="cert-flip-scene">
-      <motion.div
-        className="cert-flip-wrapper h-100"
-        initial={prefersReducedMotion ? false : { rotateY: startRotateY, opacity: isMobile ? 0 : 1 }}
-        animate={
-          prefersReducedMotion || visible
-            ? { rotateY: 0, opacity: 1 }
-            : { rotateY: startRotateY, opacity: isMobile ? 0 : 1 }
-        }
-        transition={
-          prefersReducedMotion
-            ? { duration: 0.01 }
-            : {
-                duration: 0.52,
-                delay: index * 0.16,
-                ease: [0.16, 1, 0.3, 1],
-              }
-        }
-        style={{ transformStyle: 'preserve-3d' }}
-      >
-        {/* Card Back (visible while face-down) */}
-        <div className="cert-card-back glass-card" aria-hidden="true">
-          <div className="cert-back-emblem">
-            <span>{cert.issuer}</span>
-          </div>
-        </div>
-
-        {/* Card Front */}
-        <div
-          role="button"
-          tabIndex={0}
-          className="cert-card cert-card-front glass-card interactive-card overflow-hidden h-100 d-flex flex-column"
-          onClick={(e) => onOpen(cert, e.currentTarget)}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter' || e.key === ' ') {
-              e.preventDefault();
-              onOpen(cert, e.currentTarget);
-            }
-          }}
-          aria-label={`View larger certificate: ${cert.title} by ${cert.issuer}`}
-        >
-          <div className="cert-img-wrap">
-            {showImage ? (
-              <img
-                src={cert.image}
-                alt={`Certificate: ${cert.title} by ${cert.issuer}`}
-                className="cert-img"
-                loading="lazy"
-                onError={() => setImgFailed(true)}
-              />
-            ) : (
-              <div className="cert-img-placeholder" aria-hidden="true">
-                <span>{cert.issuer}</span>
-              </div>
-            )}
-            <div className="cert-issuer-badge">{cert.issuer}</div>
-          </div>
-
-          <div className="cert-body p-4 d-flex flex-column flex-grow-1">
-            <div className="cert-accent" style={{ background: cert.color }} />
-            <h3 className="cert-title">{cert.title}</h3>
-            <div className="d-flex justify-content-between align-items-center mb-3">
-              <span className="cert-issuer">{cert.issuer}</span>
-              <span className="cert-date">{cert.date}</span>
-            </div>
-            {cert.credentialUrl && (
-              <a
-                href={cert.credentialUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="cert-view-btn mt-auto"
-                onClick={(e) => e.stopPropagation()}
-                aria-label={`View credential: ${cert.title}`}
-              >
-                <FaExternalLinkAlt aria-hidden="true" /> View Credential
-              </a>
-            )}
-          </div>
-        </div>
-      </motion.div>
-    </div>
-  );
-}
+const STEP_DEG = 360 / certs.length; // 72 deg
+const DEG_PER_SEC = -360 / 25; // ~25 seconds per full turn
 
 function CertificateModal({ cert, prefersReducedMotion, onClose }) {
   const modalRef = useRef(null);
@@ -205,10 +118,10 @@ function CertificateModal({ cert, prefersReducedMotion, onClose }) {
         aria-modal="true"
         aria-labelledby="cert-modal-title"
         onClick={(e) => e.stopPropagation()}
-        initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.94 }}
-        animate={{ opacity: 1, scale: 1 }}
-        exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96 }}
-        transition={{ duration: prefersReducedMotion ? 0.01 : 0.2 }}
+        initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.92, y: 12 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.95, y: 8 }}
+        transition={{ duration: prefersReducedMotion ? 0.01 : 0.22, ease: [0.16, 1, 0.3, 1] }}
       >
         <button
           ref={closeBtnRef}
@@ -259,10 +172,24 @@ function CertificateModal({ cert, prefersReducedMotion, onClose }) {
 export default function Certificates() {
   const prefersReducedMotion = Boolean(useReducedMotion());
   const sectionRef = useRef(null);
-  const hasPlayedRef = useRef(false);
+  const cardRefs = useRef([]);
   const lastTriggerRef = useRef(null);
-  const [visible, setVisible] = useState(prefersReducedMotion);
+
+  const rotationRef = useRef(0);
+  const targetRotationRef = useRef(null);
+  const isDraggingRef = useRef(false);
+  const dragStartXRef = useRef(0);
+  const dragStartRotRef = useRef(0);
+  const dragDistanceRef = useRef(0);
+  const justDraggedRef = useRef(false);
+  const isFocusPausedRef = useRef(false);
+
+  const [paused, setPaused] = useState(prefersReducedMotion);
   const [activeCert, setActiveCert] = useState(null);
+  const [isInView, setIsInView] = useState(true);
+  const [isTabVisible, setIsTabVisible] = useState(() =>
+    typeof document !== 'undefined' ? document.visibilityState === 'visible' : true
+  );
   const [isMobile, setIsMobile] = useState(() =>
     typeof window !== 'undefined' ? window.matchMedia('(max-width: 767.98px)').matches : false
   );
@@ -275,48 +202,145 @@ export default function Certificates() {
     return () => mq.removeEventListener('change', update);
   }, []);
 
-  const triggerEntrance = useCallback(() => {
-    if (prefersReducedMotion) {
-      setVisible(true);
-      return;
-    }
-    if (hasPlayedRef.current) return;
-    hasPlayedRef.current = true;
-    setVisible(true);
-  }, [prefersReducedMotion]);
-
   useEffect(() => {
-    const onSectionEnter = (e) => {
-      if (e.detail?.id === 'certificates') triggerEntrance();
-    };
-    window.addEventListener('section:enter', onSectionEnter);
-    return () => window.removeEventListener('section:enter', onSectionEnter);
-  }, [triggerEntrance]);
+    const onVis = () => setIsTabVisible(document.visibilityState === 'visible');
+    document.addEventListener('visibilitychange', onVis);
+    return () => document.removeEventListener('visibilitychange', onVis);
+  }, []);
 
   useEffect(() => {
     const el = sectionRef.current;
-    if (!el || typeof IntersectionObserver === 'undefined') {
-      setVisible(true);
-      return undefined;
-    }
-
+    if (!el || typeof IntersectionObserver === 'undefined') return undefined;
     const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          if (entry.intersectionRatio >= 0.12) triggerEntrance();
-        } else {
-          hasPlayedRef.current = false;
-          if (!prefersReducedMotion) setVisible(false);
-        }
-      },
-      { threshold: [0, 0.12] }
+      ([entry]) => setIsInView(entry.isIntersecting),
+      { threshold: 0.05 }
     );
-
     observer.observe(el);
     return () => observer.disconnect();
-  }, [prefersReducedMotion, triggerEntrance]);
+  }, []);
+
+  const radius = isMobile ? 195 : 285;
+
+  const applyCardTransforms = useCallback(
+    (rot) => {
+      certs.forEach((_, idx) => {
+        const el = cardRefs.current[idx];
+        if (!el) return;
+        const base = idx * STEP_DEG;
+        const rawRel = (((base + rot) % 360) + 540) % 360 - 180;
+        const depth = Math.cos((rawRel * Math.PI) / 180); // 1 front, -1 back
+        const norm = (depth + 1) / 2; // 0..1
+
+        const scale = 0.8 + 0.2 * norm;
+        const opacity = 0.3 + 0.7 * norm;
+        const blurPx = depth < 0.65 ? (0.65 - depth) * 1.4 : 0;
+        const zIndex = Math.round(norm * 100) + 1;
+
+        el.style.transform = `translate(-50%, -50%) rotateY(${base + rot}deg) translateZ(${radius}px) scale(${scale.toFixed(3)})`;
+        el.style.opacity = opacity.toFixed(3);
+        el.style.filter = blurPx > 0.1 ? `blur(${blurPx.toFixed(2)}px)` : 'none';
+        el.style.zIndex = String(zIndex);
+      });
+    },
+    [radius]
+  );
+
+  useEffect(() => {
+    applyCardTransforms(rotationRef.current);
+  }, [applyCardTransforms]);
+
+  useEffect(() => {
+    let rafId = 0;
+    let lastTime = performance.now();
+
+    const tick = (now) => {
+      const dt = Math.min((now - lastTime) / 1000, 0.05);
+      lastTime = now;
+
+      if (targetRotationRef.current !== null) {
+        const diff = targetRotationRef.current - rotationRef.current;
+        if (Math.abs(diff) < 0.25) {
+          rotationRef.current = targetRotationRef.current;
+          targetRotationRef.current = null;
+        } else {
+          rotationRef.current += diff * Math.min(1, dt * 8);
+        }
+        applyCardTransforms(rotationRef.current);
+      } else if (
+        !paused &&
+        !prefersReducedMotion &&
+        !isDraggingRef.current &&
+        !isFocusPausedRef.current &&
+        isInView &&
+        isTabVisible
+      ) {
+        rotationRef.current += DEG_PER_SEC * dt;
+        applyCardTransforms(rotationRef.current);
+      }
+
+      if (isInView && isTabVisible) {
+        rafId = window.requestAnimationFrame(tick);
+      }
+    };
+
+    if (isInView && isTabVisible) {
+      rafId = window.requestAnimationFrame(tick);
+    }
+
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, [applyCardTransforms, isInView, isTabVisible, paused, prefersReducedMotion]);
+
+  const bringIndexToFront = useCallback((index) => {
+    const desired = -index * STEP_DEG;
+    const current = rotationRef.current;
+    // Shortest angular delta
+    const delta = (((desired - current) % 360) + 540) % 360 - 180;
+    targetRotationRef.current = current + delta;
+  }, []);
+
+  const handleStep = (dir) => {
+    // dir = -1 (Prev), +1 (Next)
+    const base = targetRotationRef.current !== null ? targetRotationRef.current : rotationRef.current;
+    const snappedIndex = Math.round(-base / STEP_DEG);
+    const nextIndex = snappedIndex + dir;
+    targetRotationRef.current = -nextIndex * STEP_DEG;
+  };
+
+  const handlePointerDown = (e) => {
+    if (e.button && e.button !== 0) return;
+    targetRotationRef.current = null;
+    isDraggingRef.current = true;
+    dragStartXRef.current = e.clientX;
+    dragStartRotRef.current = rotationRef.current;
+    dragDistanceRef.current = 0;
+    justDraggedRef.current = false;
+  };
+
+  const handlePointerMove = (e) => {
+    if (!isDraggingRef.current) return;
+    const dx = e.clientX - dragStartXRef.current;
+    dragDistanceRef.current = Math.max(dragDistanceRef.current, Math.abs(dx));
+    if (dragDistanceRef.current > 6) {
+      justDraggedRef.current = true;
+    }
+    rotationRef.current = dragStartRotRef.current + dx * 0.36;
+    applyCardTransforms(rotationRef.current);
+  };
+
+  const handlePointerEnd = () => {
+    if (!isDraggingRef.current) return;
+    isDraggingRef.current = false;
+    if (justDraggedRef.current) {
+      setTimeout(() => {
+        justDraggedRef.current = false;
+      }, 80);
+    }
+  };
 
   const handleOpenCert = (cert, triggerEl) => {
+    if (justDraggedRef.current) return;
     lastTriggerRef.current = triggerEl;
     setActiveCert(cert);
   };
@@ -335,23 +359,100 @@ export default function Certificates() {
           <p className="section-label">Achievements</p>
           <h2 className="section-title">Certificates</h2>
           <p className="section-subtitle">
-            Certified skills and continuous learning achievements
+            Drag, swipe, or use the controls to explore certified skills and achievements.
           </p>
         </header>
 
-        <div className="row g-4">
-          {certs.map((cert, i) => (
-            <div key={cert.id} className="col-lg-4 col-md-6">
-              <CertificateCard
-                cert={cert}
-                index={i}
-                visible={visible}
-                isMobile={isMobile}
-                prefersReducedMotion={prefersReducedMotion}
-                onOpen={handleOpenCert}
-              />
-            </div>
-          ))}
+        <div
+          className={`cert-carousel-stage ${activeCert ? 'is-dimmed' : ''}`}
+          onPointerDown={handlePointerDown}
+          onPointerMove={handlePointerMove}
+          onPointerUp={handlePointerEnd}
+          onPointerCancel={handlePointerEnd}
+          onPointerLeave={handlePointerEnd}
+          aria-roledescription="carousel"
+          aria-label="Certificates 3D carousel"
+        >
+          <div className="cert-carousel-ring">
+            {certs.map((cert, index) => (
+              <div
+                key={cert.id}
+                ref={(el) => {
+                  cardRefs.current[index] = el;
+                }}
+                className="cert-ring-slot"
+              >
+                <button
+                  type="button"
+                  className="cert-ring-card glass-card"
+                  onFocus={() => {
+                    isFocusPausedRef.current = true;
+                    bringIndexToFront(index);
+                  }}
+                  onBlur={() => {
+                    isFocusPausedRef.current = false;
+                  }}
+                  onClick={(e) => handleOpenCert(cert, e.currentTarget)}
+                  aria-label={`View certificate: ${cert.title} by ${cert.issuer}`}
+                >
+                  <div className="cert-ring-img-wrap">
+                    <img
+                      src={cert.image}
+                      alt={`Certificate: ${cert.title} by ${cert.issuer}`}
+                      className="cert-ring-img"
+                      loading="lazy"
+                      draggable={false}
+                    />
+                    <div className="cert-issuer-badge">{cert.issuer}</div>
+                  </div>
+                  <div className="cert-ring-body">
+                    <div className="cert-accent" style={{ background: cert.color }} />
+                    <h3 className="cert-title">{cert.title}</h3>
+                    <div className="d-flex justify-content-between align-items-center">
+                      <span className="cert-issuer">{cert.issuer}</span>
+                      <span className="cert-date">{cert.date}</span>
+                    </div>
+                  </div>
+                </button>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="cert-carousel-controls" role="group" aria-label="Carousel controls">
+          <button
+            type="button"
+            className="btn-outline-grad cert-ctrl-btn"
+            onClick={() => handleStep(-1)}
+            aria-label="Previous certificate"
+          >
+            <FiChevronLeft aria-hidden="true" /> Previous
+          </button>
+          <button
+            type="button"
+            className="btn-outline-grad cert-ctrl-btn"
+            onClick={() => setPaused((p) => !p)}
+            aria-pressed={paused}
+            aria-label={paused ? 'Resume carousel rotation' : 'Pause carousel rotation'}
+          >
+            {paused ? (
+              <>
+                <FiPlay aria-hidden="true" /> Play
+              </>
+            ) : (
+              <>
+                <FiPause aria-hidden="true" /> Pause
+              </>
+            )}
+          </button>
+          <button
+            type="button"
+            className="btn-outline-grad cert-ctrl-btn"
+            onClick={() => handleStep(1)}
+            aria-label="Next certificate"
+          >
+            Next <FiChevronRight aria-hidden="true" />
+          </button>
         </div>
       </div>
 

@@ -2,8 +2,8 @@ import { FaGithub, FaLinkedin } from 'react-icons/fa';
 import './Footer.css';
 
 const footerLinks = [
+  { label: 'About', id: 'about' },
   { label: 'Projects', id: 'projects' },
-  { label: 'Experience', id: 'experience' },
   { label: 'Contact', id: 'contact' },
 ];
 
@@ -22,7 +22,7 @@ export default function Footer() {
             <p className="footer-copy mb-1">
               &copy; {new Date().getFullYear()} <strong>Rathivarman P</strong>
             </p>
-            <p className="footer-subtext mb-0">MERN Stack Developer</p>
+            <p className="footer-subtext mb-0">Full Stack Developer</p>
           </div>
 
           <nav className="footer-nav" aria-label="Footer navigation">

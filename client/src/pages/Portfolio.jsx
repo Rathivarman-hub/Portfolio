@@ -5,7 +5,6 @@ import Footer from '../components/Footer';
 import { FiArrowUp } from 'react-icons/fi';
 
 const Projects = lazy(() => import('../components/Projects'));
-const Experience = lazy(() => import('../components/Experience'));
 const About = lazy(() => import('../components/About'));
 const Skills = lazy(() => import('../components/Skills'));
 const Certificates = lazy(() => import('../components/Certificates'));
@@ -46,7 +45,6 @@ export default function Portfolio() {
           <About />
           <Skills />
           <Projects />
-          <Experience />
           <Certificates />
           <Contact />
         </Suspense>

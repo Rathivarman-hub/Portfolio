@@ -1,46 +1,19 @@
 .about-section {
   background: var(--bg-primary);
+  overflow-x: clip;
 }
 
-/* ===========================
-   TWO-COLUMN LAYOUT
-   =========================== */
-.about-two-col {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 3rem;
-  align-items: start;
-  margin-bottom: 4rem;
-}
-
-.about-left-col {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-}
-
-.about-right-col {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-}
-
-.about-header {
-  margin-bottom: 0;
+.about-intro-block {
+  max-width: 840px;
+  margin: 0 auto 3rem;
 }
 
 .about-bio-col {
   display: flex;
   flex-direction: column;
   gap: 1rem;
+  margin-bottom: 1.5rem;
 }
-
-.about-right-panel {
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
-}
-
 
 .about-desc {
   font-size: 0.9625rem;
@@ -49,156 +22,277 @@
   margin: 0;
 }
 
-/* ===========================
-   STATS ROW
-   =========================== */
-.about-stats {
-  display: flex;
-  gap: 2rem;
-  margin-top: 1rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--divider);
+.about-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
 }
 
-.about-stat {
+.about-stat-card {
+  padding: 1rem 1.25rem;
+  border-radius: 12px;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 4px;
+}
+
+.about-stat-card:hover {
+  transform: none;
 }
 
 .about-stat-number {
   font-family: 'Outfit', 'Poppins', sans-serif;
   font-size: 1.5rem;
   font-weight: 700;
-  background: var(--gradient-primary);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  line-height: 1;
+  color: var(--text-accent);
+  line-height: 1.1;
 }
 
 .about-stat-label {
   font-size: 0.75rem;
   color: var(--text-muted);
-  font-weight: 500;
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
 }
 
 /* ===========================
-   EDUCATION CARD
+   WIDE S-SHAPED ROAD
    =========================== */
-.about-education-card {
+.about-road-wrap {
+  position: relative;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 1rem 0 0.5rem;
+}
+
+.about-road-svg {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: auto;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
 }
 
-/* ===========================
-   EDUCATION TIMELINE
-   =========================== */
-.about-education {
-  padding-top: 0;
+.about-road-marker {
+  filter: drop-shadow(0 0 10px rgba(96, 165, 250, 0.9));
 }
 
-.about-education-title {
-  font-family: 'Outfit', 'Poppins', sans-serif;
-  font-size: 1.125rem;
-  font-weight: 700;
+.about-pins-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.about-map-pin {
+  position: absolute;
+  margin-left: -16px;
+  margin-top: -36px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  background: var(--bg-card);
+  border: 2px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.about-map-pin.is-active {
+  background: var(--btn-solid-bg, #2563EB);
+  border-color: #93C5FD;
+  box-shadow: 0 8px 22px rgba(37, 99, 235, 0.5);
+}
+
+.about-map-pin span {
+  transform: rotate(45deg);
+  font-size: 0.75rem;
+  font-weight: 800;
   color: var(--text-primary);
-  margin-bottom: 1.5rem;
-  letter-spacing: -0.01em;
+  line-height: 1;
 }
 
-.timeline {
+.about-map-pin.is-active span {
+  color: #FFFFFF;
+}
+
+.about-stops-list {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 0;
-  padding-left: 2rem;
+  gap: 2.25rem;
+  z-index: 2;
 }
 
-.timeline::before {
-  content: '';
-  position: absolute;
-  left: 7px;
-  top: 8px;
-  bottom: 8px;
-  width: 2px;
-  background: var(--gradient-primary);
-  opacity: 0.35;
-  border-radius: 2px;
-}
-
-.timeline-item {
-  position: relative;
-  padding-bottom: 1.25rem;
+.about-stop-row {
   display: flex;
-  gap: 1rem;
-  align-items: flex-start;
+  width: 100%;
 }
 
-.timeline-dot {
-  position: absolute;
-  left: -1.875rem;
-  top: 14px;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: var(--gradient-primary);
-  border: 2px solid var(--bg-primary);
-  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
-  flex-shrink: 0;
+.about-stop-row.is-left {
+  justify-content: flex-start;
+  padding-right: calc(50% + 92px);
 }
 
-.timeline-content {
-  flex: 1;
-  padding: 1rem 1.25rem;
-  border-radius: var(--radius-card);
+.about-stop-row.is-right {
+  justify-content: flex-end;
+  padding-left: calc(50% + 92px);
 }
 
-.timeline-year {
+.about-stop-card {
+  width: 100%;
+  padding: 1.25rem 1.4rem;
+  border-radius: var(--radius-card, 12px);
+}
+
+.about-stop-card:hover {
+  transform: translateY(-2px);
+}
+
+.about-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.625rem;
+}
+
+.about-kind-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   font-size: 0.75rem;
   font-weight: 600;
-  color: var(--accent-1);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  display: block;
-  margin-bottom: 0.25rem;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border-accent);
+  color: var(--text-accent);
+  background: rgba(59, 130, 246, 0.1);
 }
 
-.timeline-title {
-  font-size: 0.925rem;
+.about-kind-badge.internship {
+  border-color: rgba(16, 185, 129, 0.4);
+  color: var(--success);
+  background: rgba(34, 197, 94, 0.1);
+}
+
+.about-year {
+  font-size: 0.75rem;
   font-weight: 600;
-  color: var(--text-primary);
-  line-height: 1.4;
-  margin-bottom: 0.25rem;
-}
-
-.timeline-org {
-  font-size: 0.8125rem;
   color: var(--text-muted);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
-/* ===========================
-   RESPONSIVE
-   =========================== */
-@media (max-width: 991px) {
-  .about-two-col {
-    grid-template-columns: 1fr;
-    gap: 3rem;
+.about-card-title {
+  font-family: 'Outfit', 'Poppins', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 0.25rem;
+  line-height: 1.35;
+}
+
+.about-card-org {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+  margin: 0;
+}
+
+.about-bullets {
+  list-style: none;
+  padding: 0;
+  margin: 0.75rem 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.about-bullet {
+  display: flex;
+  gap: 0.625rem;
+  align-items: flex-start;
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.about-bullet-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--text-accent);
+  flex-shrink: 0;
+  margin-top: 0.55em;
+}
+
+/* End Flag */
+.about-end-flag {
+  position: relative;
+  z-index: 4;
+  width: fit-content;
+  margin: 2.5rem auto 0;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--bg-card);
+  border: 1.5px solid var(--border-color);
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: var(--shadow-card);
+  transition: border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.about-end-flag.is-lit {
+  border-color: var(--text-accent);
+  color: var(--text-accent);
+  box-shadow: 0 0 22px rgba(37, 99, 235, 0.28);
+}
+
+@media (max-width: 767.98px) {
+  .about-intro-block {
+    margin-bottom: 2.25rem;
   }
 
-  .about-right-panel {
-    gap: 1.5rem;
+  .about-stats-grid {
+    gap: 0.625rem;
   }
 
-  .about-stats {
+  .about-stat-card {
+    padding: 0.75rem 0.625rem;
+  }
+
+  .about-map-pin {
+    width: 26px;
+    height: 26px;
+    margin-left: -13px;
+    margin-top: -28px;
+  }
+
+  .about-stop-row.is-left,
+  .about-stop-row.is-right {
     justify-content: flex-start;
+    padding-left: 68px;
+    padding-right: 0;
+  }
+
+  .about-end-flag {
+    margin: 2rem 0 0 68px;
   }
 }
 
-@media (max-width: 767px) {
-  .about-stats {
-    gap: 1.25rem;
+@media (prefers-reduced-motion: reduce) {
+  .about-stop-card:hover {
+    transform: none;
   }
 }
